@@ -1,0 +1,13 @@
+# Paths are relative to the repository root.
+model_input: {width: 320, height: 180}  # pixels
+output_aspect_ratio: "9:16"
+device: cpu  # Local inference; cloud GPUs are for future training.
+seed: 42
+paths:
+  raw: data/raw
+  processed: data/processed
+  cut_dataset: data/cut_dataset
+  optical_flow: data/cache/optical_flow
+  sam_masks: data/cache/sam_masks
+  checkpoints: models/checkpoints
+  output: outputs
