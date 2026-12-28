@@ -37,3 +37,4 @@ outputs/**
 
 .venv-unisal/
 models/baseline/unisal/
+.venv-sam2/

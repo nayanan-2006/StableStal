@@ -1,4 +1,4 @@
-ï»¿# StableSal
+# StableSal
 
 Code Trio's SIC AI Hackathon project studies cut-aware recurrent video saliency for stable 16:9 to 9:16 mobile reframing. See the [proposal](./round1_proposal_draft.pdf), [roadmap](./StableSal_Development_Roadmap.docx) and [current phase status](./PROJECT_PROGRESS.md). Phase 3 provides a streaming centre-crop baseline without saliency prediction.
 
@@ -51,3 +51,40 @@ See the [Phase 5 reproduction guide](./docs/UNISAL_BASELINE.md) for isolated CPU
 ## Portrait reframing baselines
 
 The [Phase 6 guide](./docs/REFRAMING_BASELINE.md) includes commands for fixed, raw maximum-mass and EMA-smoothed crops, the two-environment workflow for new videos, and measurements on five complete validation videos.
+
+## Shot boundary detection
+
+See the [Phase 7 guide](./docs/SHOT_DETECTION.md) for CPU detector commands, one-based cut flags, engineering fixtures and pending boundary reviews. No detector output is applied to UNISAL or crop smoothing.
+
+## Controlled hard-edit dataset
+
+See [the Phase 8 construction guide](./docs/CUT_BLEED_DATASET.md) for selection, source mappings, lossless encoding, robustness events and reproduction commands. The local clips remain Git-ignored.
+
+## Development baseline evaluation
+See [Phase 9 measurements and reproduction commands](docs/BASELINE_EVALUATION.md) and the [frozen evaluation protocol](docs/EVALUATION_PROTOCOL.md).
+
+## Cut-aware recurrent gate
+See the [Phase 10 adapter, reproduction commands and paired results](docs/CUT_AWARE_GATE.md). The pretrained UNISAL control and Phase 9 evaluation remain independent.
+
+## Offline temporal consistency
+See [Phase 11: flow-cache commands, paired measurements and gate-only training smoke](docs/TEMPORAL_CONSISTENCY.md). RAFT is not used during deployment inference.
+
+Phase 11B passed: all 11,619 original adjacent pairs are cached. See the [verified results and reproduction protocol](docs/TEMPORAL_CACHE_EXPANSION.md) for full-edit and original-validation scores, training-only gradient diagnostics and limitations.
+
+## Offline boundary supervision
+
+The [Phase 12A pilot](docs/BOUNDARY_SUPERVISION_PILOT.md) describes the frozen gaze-prompt policy, verified native mask cache, measured CPU costs and manual generation commands. To verify the existing training pilot without regenerating valid decisions, run:
+
+    .\.venv-sam2\Scripts\python.exe -m scripts.sam2_pilot --mode pilot
+
+The cache contains auxiliary training targets and explicit rejections, not independent human segmentation labels. No changes are required in the core or deployment environments.
+
+Phase 12B: [full training mask coverage and quality audit](docs/BOUNDARY_SUPERVISION_EXPANSION.md). All 8,752 training decisions verified; only 2,744 carry an eligible pseudo-mask.
+
+[Phase 12C boundary loss and independent DAVIS cross-check](docs/BOUNDARY_LOSS_IMPLEMENTATION.md): training-only eligibility-aware gradients, matched loss probes, and a resumable official J/F teacher evaluation. No change to student inference.
+
+Phase 12C **PASS**: [closure and Phase 13 handoff](docs/BOUNDARY_LOSS_IMPLEMENTATION.md). Independent cached-mask rescoring reproduced all 343 DAVIS object-frame comparisons exactly; prompted teacher video-macro J/F = 0.788931/0.901702, not student accuracy.
+
+[Cached-only verification statistics](outputs/metrics/boundary_loss/davis/verification/summary.json) · [Held-out trajectories](outputs/plots/boundary_loss/davis/verification/trajectories.png).
+
+Phase 13A: [cloud setup and diagnostic](docs/GPU_TRAINING_READINESS.md), [archive-based expansion budgets](docs/PHASE13_DATASET_EXPANSION_PLAN.md), [matched experiments and overnight controls](docs/PHASE13_EXPERIMENT_DESIGN.md). GPU qualification pending.

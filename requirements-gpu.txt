@@ -1,0 +1,13 @@
+# Linux x86_64, CPython 3.11; install the CUDA pair first (see readiness guide).
+torch==2.7.1+cu126
+torchvision==0.22.1+cu126
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+scipy==1.13.1
+pillow==11.3.0
+tensorboardX==2.6.4
+protobuf==5.29.5
+pandas==2.2.3
+matplotlib==3.9.4
+psutil==7.2.2
+pytest==8.3.5

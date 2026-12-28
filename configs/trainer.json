@@ -1,0 +1,18 @@
+﻿{
+  "seed": 13,
+  "lr": 0.0001,
+  "kl": 1,
+  "temporal": 0.01,
+  "boundary": 0.01,
+  "clips": [
+    [
+      "041",
+      16
+    ],
+    [
+      "train_18",
+      89
+    ]
+  ],
+  "targets_per_clip": 5
+}
